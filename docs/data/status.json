@@ -1,7 +1,7 @@
 {
   "project": "CarPlay Ultra Lite (Gen5W)",
   "repo": "https://github.com/SafariForest/carplay-ultra-lite-gen5w",
-  "generated_at": "2026-12-13T21:55:45.945884+00:00",
+  "generated_at": "2026-12-13T23:12:31.198966+00:00",
   "ongoing": {
     "phase": "2.0.0-beta12y Ready for Live Car Test",
     "headline": "Beta 12y Built, Signed & Verified (39/39 Suites PASS)",
@@ -286,6 +286,22 @@
       "md5": "02667c5f3b39e46a2b239854d0a56437",
       "download_url": "",
       "created_at": "2026-12-13T21:53:38+00:00"
+    },
+    {
+      "version": "2.0.0-beta12z",
+      "title": "Live Hub Front-Wheel Steering, True-Color Ambient Glow, Instant system_server Boot Curtain & Deep Maps Safe-Area Fix",
+      "summary": "Fixes all four live beta12y car findings: Hub front wheels now visibly turn with live MDPS steering on GPU-hollowed car frames, ambient lights preserve 9-bit pure chroma with zero beat white-wash and responsive 220 ms Light Vibes hue glide, BootHub/EarlyBootCurtain now launch cleanly from system_server with 4.5 s cold-boot H2 budget + CLOSE_CONSENTSCREEN_FORCE, and native hooks.c expands the 512x512 map safe area 3x to stop city-scale route zoom-out.",
+      "items": [
+        "Hub Reactive Wheels Fixed: fixed PanelHost hubVisible & PageView visibility gating so ObdLink polls 730/22F010 live steering, added base_<NN>.png rim extraction fallback for GPU-hollowed car frames, bypassed PagePass static FBO cache during active wheel pivot/spin, and boosted frame-12 full-lock visibility (>3.2x aspect swing + dark wheel-well backing)",
+        "True-Color Ambient Lighting: fixed GlowTint 9-bit channel clamping, eliminated white-wash lift on beat pops (pure RGB chroma), tightened Light Vibes hue glide from 950 ms -> 220 ms with shortest-arc HSV glide (zero muddy-gray collapse on opposite hues), and trimmed FIFO delay to 60 ms",
+        "Instant Post-Boot-Logo Hub: moved EarlyBootCurtain into system_server (~11.03 s, before SystemUI/Welcome), raised BootHub cold-boot H2 budget to 4500 ms with one-time legacy H2-1000ms guard migration, and added stock CLOSE_CONSENTSCREEN_FORCE confirmation broadcast",
+        "Deep Maps Widget Stability & Zoom: rebuilt carplay-climate-m1.recipe so 512x512 widget safeArea expands 3x (153x302 -> 452x452, eliminating route zoom-out), started pure-RAM NEON at Key Frame #0, eliminated 9x showUI reload storms (20 s unified cooldown), latched live NEON so parked maps never drop back to grey, and tightened driver-puck centering"
+      ],
+      "tag": "beta",
+      "gate": "18/18 integrated test suites PASS (26,799 checks including UsSpellingTest & CpulSettingsTest), elfcheck OK, signed & verified std + K5 zips (0 warnings)",
+      "md5": "6518a4dbce918febeb4f7b19fd5a593d",
+      "download_url": "",
+      "created_at": "2026-12-13T23:12:30+00:00"
     }
   ],
   "achievements": [
