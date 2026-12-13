@@ -1,0 +1,403 @@
+{
+  "project": "CarPlay Ultra Lite (Gen5W)",
+  "repo": "https://github.com/SafariForest/carplay-ultra-lite-gen5w",
+  "generated_at": "2026-12-13T21:55:45.945884+00:00",
+  "ongoing": {
+    "phase": "2.0.0-beta12y Ready for Live Car Test",
+    "headline": "Beta 12y Built, Signed & Verified (39/39 Suites PASS)",
+    "note": "Synced automatically with Discord & build pipeline",
+    "items": [
+      {
+        "status": "done",
+        "title": "Zero-Lag Maps/Music & SoftGlow Fixes",
+        "detail": "Eliminated 13.9 s AppLaunch logcat -d spike, bounded all background logcat dumps, and removed 200+ ms main-thread softGlow stalls."
+      },
+      {
+        "status": "done",
+        "title": "Direct Post-Boot-Logo Hub Handoff",
+        "detail": "Early SystemUI TYPE_EMERGENCY curtain + early ConsentScreen dismissal + faster BootHubHost open (12 s failsafe, camera always wins)."
+      },
+      {
+        "status": "done",
+        "title": "Reactive 3D Wheels, Steering & EV Launch/Regen",
+        "detail": "Real-rim RPM spin, exact 3D front-wheel MDPS steering pivot, customizable launch/regen glow colors & OFF toggles across Ioniq 6, Ioniq 5 & EV6."
+      },
+      {
+        "status": "done",
+        "title": "3-Tier Headlight Beams & Hazard Phase Lock",
+        "detail": "Clear visual differentiation between Position/DRL, Warm Low Beams, and Crisp High Beams across all 96 views + first-edge hazard sync."
+      },
+      {
+        "status": "ready",
+        "title": "Live On-Car Verification (2.0.0-beta12y)",
+        "detail": "Signed standard (MD5 02667c5f...) and K5 (MD5 ab9b0021...) zips ready to stage and verify on the Hyundai Ioniq 6."
+      },
+      {
+        "status": "active",
+        "title": "Public Release Polish & First-Install UX",
+        "detail": "Auto-reloading first-install sprites on Hub open, multi-vehicle verification (Ioniq 6 / Ioniq 5 / EV6 / K5), and live GitHub status dashboard."
+      }
+    ]
+  },
+  "updates": [
+    {
+      "version": "2.0.0-beta12k",
+      "title": "60 FPS Swipes, Sub-1s CarPlay Connect, Widget Stack & OBD Auto-Connect",
+      "summary": "Live-tested on Hyundai Ioniq 6 with zero GL errors and instant CarPlay startup.",
+      "items": [
+        "Instant CarPlay startup: 390 ms first frame / 519 ms Home (down from 30 s).",
+        "Locked 60 FPS swipes (344/344 frames, 0 dropped) and clean app closes (19 frames / 304 ms).",
+        "Swipeable Hub widget stack so Maps and Music never collide on tap.",
+        "Automatic OBD-II reconnect (Classic BT & BLE) after initial pairing."
+      ],
+      "tag": "beta",
+      "gate": "219/252 PASS (0 regressions)",
+      "md5": "",
+      "download_url": "",
+      "created_at": "2026-12-12T19:00:00+00:00"
+    },
+    {
+      "version": "2.0.0-beta12l",
+      "title": "Zero-VPU NEON Live Map, Cold-Boot H4 Fix, Rail Tap & Climate Popup Polish",
+      "summary": "Bundled ARMv7 NEON H.264 High-Profile SW decoder for the 512x512 Hub Map widget plus all live beta12k fixes.",
+      "items": [
+        "Zero-VPU 512x512 @ 10 fps Hub Map via bundled libcpulh264.so (0 VPU slots, 0 glReadPixels)",
+        "Fixed cold-boot H4 timeout and 1,551 ms SoftGlow main-thread stall on first Hub open",
+        "Fixed 13 px rail tap wobble that could lock Lagoon rails over apps",
+        "Frame-accurate Climate popup close tracking (X button, timeout, and outside tap)"
+      ],
+      "tag": "beta",
+      "gate": "220/252 PASS + ClusterProbeTest fixed (0 regressions)",
+      "md5": "7447286adeaa2c12097dd952d6b678c4",
+      "download_url": "",
+      "created_at": "2026-12-12T20:15:53+00:00"
+    },
+    {
+      "version": "2.0.0-beta12l (Live on Ioniq 6)",
+      "title": "Installed & Verified on Head Unit",
+      "summary": "CarPlay Ultra Lite 2.0.0-beta12l and official egmp-carplay-ev-routing 0.5.2 installed and reboot-verified on the Hyundai Ioniq 6.",
+      "items": [
+        "cp-climate 2.0.0-beta12l active (bundled libcpulh264.so ARMv7 NEON decoder)",
+        "egmp-carplay-ev-routing upgraded cleanly to official upstream 0.5.2",
+        "Clean head-unit reboot verified (uptime 2072s -> 67s, boot_completed=1)",
+        "HMG-API 1.1.0 • 8/8 mods enabled"
+      ],
+      "tag": "car",
+      "gate": "",
+      "md5": "7447286adeaa2c12097dd952d6b678c4",
+      "download_url": "",
+      "created_at": "2026-12-12T20:22:29+00:00"
+    },
+    {
+      "version": "2.0.0-beta12m",
+      "title": "CarPlay Ultra Independence, 1:1 Live Map, Solid Popup & New Settings UX",
+      "summary": "Full 5-track beta packaged, signed, gate-verified (0 regressions), and staged on car-tablet alongside official upstream egmp-carplay-ev-routing 0.5.2. Ready for live car install!",
+      "items": [
+        "CarPlay Ultra Independence (0x4301) + Instant Music Seek (0x5003) built directly into cp-climate's libcpultheme.so — runs cleanly alongside official upstream egmp-carplay-ev-routing 0.5.2 and wireless-carplay-aa 2.2.0 with zero hook conflicts",
+        "Live Hub Map 1:1 square crop (512x512 aspect fix), 0-frame warm-up, ref-only keep-warm on Hub close for instant reopen (0 grey wait), and low background thread priority",
+        "100% solid black Climate popup bubble (removed dark-wallpaper holes) with smooth 220 ms fade-out on X/outside tap and smooth auto-timeout gate; 60 FPS swipe & rare wobbly-tap rail flash fixes",
+        "Real-car 230 ms ambient LED phase sync + 650 ms smooth ramp, exact 700 ms (350/350 ms) hazard/blinker cadence, and OBD 'Car Bluetooth Busy' BTCM deadlock fix",
+        "Release-grade 6-tab Hub Settings UX: cycle visual settings inline beside the live Hub, streamlined user tabs, and a dedicated Developer tab for all test/debug toggles"
+      ],
+      "tag": "beta",
+      "gate": "223/255 PASS (0 regressions vs beta12l; +3 new beta12m suites)",
+      "md5": "51169b1e80e01348598094ec8fd2886b",
+      "download_url": "",
+      "created_at": "2026-12-12T21:54:35+00:00"
+    },
+    {
+      "version": "2.0.0-beta12n",
+      "title": "Seamless Climate, Scrollable Settings, Beat-Pop Ambient & Live Map/Boot Polish",
+      "summary": "Staged and verified on car-tablet (0 regressions across 260 suites). Ready to install when car is ON and in Park.",
+      "items": [
+        "Hub Climate page seamless dark backdrop (removed wallpaper cutout square across center, margins, and rails)",
+        "CarPlay Climate popup over Hub: solid black rounded bubble with zero app bleed + prompt button dismissal (no ~1 s hang)",
+        "CarPlay Dashboard Play/Pause & card taps: zero black background flash before real app transitions",
+        "Scrollable Hub Settings inspector: vertical finger drag-to-scroll, 80 px car-friendly cards, 6 clean tabs",
+        "Ambient lighting beat-pop brightness + slower front-bar hue glide, plus instant blinker onset & ~480 ms stop",
+        "Live Hub Map wake-on-demand + safe wireless-2.2 iAP2 NowPlaying fallback + Boot Hub Climate button before CarPlay connects",
+        "HMG-API 1.1+ cpset.sh auto-publish via hmgapid engine apply"
+      ],
+      "tag": "beta",
+      "gate": "228/260 PASS (0 regressions, +5 new beta12n suites)",
+      "md5": "3cf94132640278870b90a3c640f3f3d9",
+      "download_url": "",
+      "created_at": "2026-12-12T23:38:05+00:00"
+    },
+    {
+      "version": "2.0.0-beta12o",
+      "title": "Direct iAP2 0x5003 Seek, Blinker Phase Lock, Map Pinch-Zoom & Turn-by-Turn Styles",
+      "summary": "Staged and verified on car-tablet (232/264 PASS, 0 regressions). Ready to install when car is ON and in Park.",
+      "items": [
+        "Direct raw iAP2 0x5003 music seek via libcpultheme.so (bypassing Hyundai's setElapsedTimeAvailable gate) + PlaybackAttr 13 logging",
+        "Blinker & hazard phase lock: 400 ms Ioniq 6 default Lamp Lead (0-500 ms live Car picker) + instant Flash #0 onset, cutting steady phase lag from +300 ms to ~0 ms",
+        "Live Maps widget two-finger pinch-to-zoom + translucent +/- vector buttons using Apple Maps native changeMapZoomLevel",
+        "Turn-by-Turn Styles A (Map Card Banner) & B (Approaching-Turn Slide-Down Alert) with strict non-overlap spacing and Waze 3rd-display safety",
+        "Clean Hub 3D car model: removed floating door/trunk/hood/lock/thermo/bolt pins and open-part inset so open parts show purely on the 3D car"
+      ],
+      "tag": "beta",
+      "gate": "232/264 PASS (0 regressions, +4 new beta12o suites)",
+      "md5": "e66afa7c146dbcb08c65ed8f6370583e",
+      "download_url": "",
+      "created_at": "2026-12-13T01:51:56+00:00"
+    },
+    {
+      "version": "2.0.0-beta12p",
+      "title": "Instant Boot Hub + Warning Skip, Light Vibes Live Front-Dash Sync, Turn-by-Turn CPUL_RG & Stability Fixes",
+      "summary": "Built, integration-reviewed, full-gate verified, signed, and staged on car-tablet — ready for live Ioniq 6 test.",
+      "items": [
+        "Instant Boot Hub + Warning Screen Skip: Opens pre-logo at Gen5W TYPE_EMERGENCY (2032, Layer 19 — above ConsentScreen 2033 & Launcher3, strictly below Reverse Camera 2035 & BootAnimation), with H3 cover deferral, covered touch guard, BootCover z-order match, and async ConsentScreen auto-dismiss (com.hkmc.factory tx 0x52).",
+        "Light Vibes Direct Front-Dash LED Sync: Connects to @light-vibes.meter (abstract LocalSocket, lazily spawned after NativeRoom, parks when hidden) for real-time beat hits & loudness modulation aligned to the 230 ms front dash LED bar fade — driving both the Hub car model and Climate ambient glow.",
+        "Turn-by-Turn Route Guidance (CPUL_RG 0x1000): Registers a dedicated read-only 0x1000 iAP2 listener alongside wireless-carplay-aa 2.2.0's HMGAPI_RG so Apple Maps & Waze routes populate Map Banner & Turn Alert automatically without reconnecting CarPlay.",
+        "Eliminated 6.4s Main-Thread Map Freeze & Native Patch Race: HubMapStream.onConsumerPoll is now 100% lock-free off the UI thread; NativeAsk now hooks CarPlayAndroid (fixing NATIVE PART INACTIVE on DiPO restarts); DecoderGuard auto-enables our safe NEON SW live-map decoder without per-version cluster_feed_ack bumps.",
+        "OBD Waiting-for-READY Fix, Fast Startup & Blinker Calibration: OBD gate falls back to throttled vehicle.readyNow() when CarVehicle.ready == -1; SessionQuiet early-releases on CarPlay video/comp=5 and SwapCalm drops to 12 s (cleared on fresh connect); Blinker Lamp Lead defaults to 50 ms with 50 ms steps (0-500 ms)."
+      ],
+      "tag": "beta",
+      "gate": "237/269 PASS (0 regressions vs beta12o); 5 new Beta12p suites (283 checks); ReflectCheck 0 mismatches; signed zip verify exit 0",
+      "md5": "9879412487cccfb7aea63851b27b192e",
+      "download_url": "",
+      "created_at": "2026-12-13T04:10:45+00:00"
+    },
+    {
+      "version": "2.0.0-beta12q",
+      "title": "60fps Light Vibes, Zero-Extra Blink, TBT/Live Maps, Full-Screen CarPlay & Edge-to-Edge Wallpapers",
+      "summary": "Packages 5 live-diagnosed polish and latency upgrades over beta12p, signed & staged on car-tablet awaiting owner go.",
+      "items": [
+        "60fps Light Vibes ambient (16ms GPU Hub / 33ms Climate, un-clamped transitions, PagePass FBO bypass while moving)",
+        "TurnSync confirmed-only blinker flashes (0ms phantom end glow — eliminates the extra trailing blink)",
+        "Direct IBinder.transact CPUL_RG + Dipo.RgListener peer tap for Apple Maps & Waze Turn-by-Turn",
+        "Removed blocking MapTest logcat stall + fixed HubMapStream flat-pause & wired route wake for Live Maps",
+        "Full-screen 1920x720 CarPlay when closing Hub + edge-to-edge wallpapers past both rails (0..1920)",
+        "Music skip: switched /info to livi_nonaudio, tightened MediaKeys (25/60/120ms), added instant WidgetFeed -> PanelCore push"
+      ],
+      "tag": "beta",
+      "gate": "56/56 active fasttest suites PASS (ReflectCheck 0 mismatches, UsSpellingTest 20,414 checks)",
+      "md5": "0fefeba11c3f24872a4003dd3968ff89",
+      "download_url": "",
+      "created_at": "2026-12-13T05:30:59+00:00"
+    },
+    {
+      "version": "2.0.0-beta12r",
+      "title": "Free-Flowing GPU Glow & Zero Stalls, 60fps Live Maps, iOS Glass TBT, Pinch-Only Zoom & 60fps Widget Stack Swipe",
+      "summary": "Fixes all 5 SoftGlow CPU freeze symptoms from beta12q, upgrades live Apple Maps / Waze / Google Maps motion to 60fps with zero-alloc GL uploads, restyles TBT to iOS frosted dark glass, removes +/- zoom buttons for snappy pinch-only zoom, and adds smooth 60fps finger-tracking widget stack swipes.",
+      "items": [
+        "Free-flowing GPU glow & zero stalls: fixed SoftGlow dead all-zero blur (~20x faster) + Cache null-flash, capped SW Hub ambient cadence while keeping 60fps GPU GlowTint + 30fps Climate, isolated GL RenderGuard errors, and made fullMarginGround async (eliminates square glow box, black-rail watchdog reloads, music lag, and grayed-out Precondition)",
+        "60fps live map motion (Apple Maps, Waze, Google Maps): raised hub_map_fps to 60, event-driven ClusterFeed -> OvlBridge -> PanelCore frame push via zero-alloc 3-slot LiveSnap ring + in-place glTexImage2D + pinnedMapPicture, removed false parked & Waze route-end pauses, 5s fast keyframe retry",
+        "iOS frosted glass TBT banner: translucent smoked dark glass + emerald-glass maneuver badge + crisp specular rim + full-width matching glass ETA pill (100% GPU PageScene compatible)",
+        "Pinch-only snappy map zoom: removed +/- buttons, tightened ratios (1.15x / 0.87x, 80ms cooldown), added instant 0ms live visual pinch-scale feedback under your fingers",
+        "60fps Widget Stack Swipe: finger-tracking horizontal slide + 240ms cubic-out spring settle + animated page dots across Music, Maps, and all future widgets"
+      ],
+      "tag": "beta",
+      "gate": "63/63 active fasttest suites PASS (ReflectCheck 0 mismatches, UsSpellingTest 20,419 checks, Stage2HostTest 34/34, LampSyncTest 144/144)",
+      "md5": "8838f1abbd59273c8aa50500e46e8dae",
+      "download_url": "",
+      "created_at": "2026-12-13T06:46:13+00:00"
+    },
+    {
+      "version": "2.0.0-beta12s",
+      "title": "GPU Split-Glow Lock, Live Map Flat-Wake Fix & TBT Style Gating",
+      "summary": "Locks the Hub permanently on the 60 fps GPU renderer under live Light Vibes, fixes the running-but-flat NEON live map wake regression for Apple Maps and Waze, honors Turn Alert / Off in all Maps widget sizes, and removes the 500 ms Dalvik SoftGlow stall.",
+      "items": [
+        "GPU Split-Glow FBO Cache (PagePass): caches static ground+car (glowUnder) and widgets/glass (glowOver) separately so live 60 fps Light Vibes renders in 3 quads (~1.5 ms) instead of thrashing full uncached frames; gates split-glow baking on lastStraight so 60 fps live Maps + Light Vibes never thrash FBOs, preserves glowUnder across 1 Hz ticks, fixes HubCarRender/CarGlow GL_FRAMEBUFFER cleanup, raises RenderGuard tolerance (150 ms / 60), and surfaces exact fault reasons in HubPageHost.",
+        "Live Map Wake & Flat-Recovery (HubMapStream / ClusterFeed / MapTest): fixes beta12r regression where a running NEON decoder with 0 non-flat frames (latest() == null) suppressed showUI and forceKeyFrame wakes; Hub open, Maps swipe, and Apple Maps / Waze route starts now drive bounded showUI + forceKeyFrame recovery until live video flows, then lock into zero-spam parked keep-warm.",
+        "TBT Style Gating & Fast SoftGlow (NewPainter / HubWidgets / SoftGlow): strictly honors Turn Alert (pill) and Off across Big, Medium, and Small Maps widgets + mapAreaBox when map == null (zero duplicate TBT inside the widget); replaces 2.17M Dalvik Math.round JNI calls in SoftGlow.make() with inline int rounding + tight bounding box, breaks Light Vibes worker livelock, and eliminates eager at-rest turnCell square stalls."
+      ],
+      "tag": "beta",
+      "gate": "62/62 active fasttest suites PASS (0 FAIL, 0 flaky-retry) incl. Beta12sGpuLockGlowTest (22/22), Beta12sMapWakeTest (34/34), Beta12sTbtAndSoftGlowTest (36/36), GlCarTest (38/38), Stage2HostTest (34/34), ReflectCheck (0 mismatches), UsSpellingTest (20,437 checks)",
+      "md5": "16e471969cbacf9c0f9d74835b1d0617",
+      "download_url": "",
+      "created_at": "2026-12-13T08:23:48+00:00"
+    },
+    {
+      "version": "2.0.0-beta12t",
+      "title": "Zero-Lag 30fps Live Maps, 4-Buffer GL Fix, Unified Widget Stack, Liquid Glass TBT & Dash Climate Key",
+      "summary": "Eliminates the live-drive GL NullPointerException and 7-11 s map decode lag, unifies all Hub widgets into one fixed-size movable stack, upgrades TBT/ETA pills to clear iOS 27 Liquid Glass bubbles, fixes pinch-zoom black-box & Waze crop-zoom, wires the physical dash CLIMATE button to Hub Climate, and fixes rail Climate cutouts + cold-boot map wake.",
+      "items": [
+        "Zero-Lag 30 fps Live Maps Decode & Cold-Boot Wake (StreamDecode / HubMapStream / VehicleState): defaults type-111 map display to 30 fps (preventing iOS 60 fps blanking); adds ref-only NEON backlog skip (250 ms safety floor) so 29 ms YUV-to-ARGB never builds multi-second lag while driving; fixes cold-boot BootHub startup wake and ignores routeState=0 route-end writes so new routes wake immediately.",
+        "Live-Drive 4-Buffer GL NPE Fix & Tighter Ambient Glow Sync (PageScene / HubPageRender / GlRenderer / RenderGuard / AmbientSmooth / GlowTint): upgrades PageScene.Box to a race-free 4-buffer pool (free/queued/drawn/kept) eliminating the driving pinch-zoom NPE, adds top-2 stack frames to RenderGuard faults, and tightens ambient glow timing (delay 120 ms, hue tau 260 ms, beat attack 75 ms, zero-alloc wake).",
+        "Unified Widget Stack, Visual Background Picker & Liquid Glass TBT/ETA (HubWidgets / PageLayout / HubSettings / NewPainter / PanelCore): unifies all enabled widgets into one centered 538x470 movable swipeable stack; opens the 5-column visual Background thumbnail menu; refreshes top Turn Alert, in-map TBT, and Arrival Time pills with clear inset-sheen iOS 27 Liquid Glass bubbles; fixes pinch-zoom black-box, adds 1x-3x persistent local cropZoom (Waze & deeper Apple Maps zoom) with independent cropSpan0 anchor and centered driver arrow.",
+        "Rail Climate Cutout Fix, Physical Dash CLIMATE Button, Left-Rail Tap Slop & Light Vibes 0.7.0 Launcher (PopupOverHub / ScreenShareHost / CpClimate / OvlBridge / BootHubHost / ScreenShare / CarVehicle): adds 500 ms UP heartbeat + 1500 ms post-touch busy window + immediate cut on rail T return; wires dash CLIMATE button to Hub Climate (toggle climate_key_hub default ON, BootHub + CarPlay front-hold grace, reverse-safe); raises SwipeWatch TAP_SLOP_PX to 26 px; supports pipe-delimited Light Vibes 0.7.0 -> 0.5.2 launcher fallback."
+      ],
+      "tag": "beta",
+      "gate": "65/65 active fasttest suites PASS (0 FAIL, 0 flaky-retry) incl. Beta12tHubUiMapsUxTest (81/81), Beta12tAmbientAndMapLagTest (29/29), Beta12tPopupDashKeySwipeTest (29/29), HubEditTest (310/310), PerfTest (271/271), ClusterProbeTest (294/294), ReflectCheck (0 mismatches), UsSpellingTest (20500 checks). Signed & verified standard (fdb43d417700a892e68ee1737c2e4153) + K5 (87bcf5f2d71c6210c639ca62ec5bc795) zips.",
+      "md5": "",
+      "download_url": "",
+      "created_at": "2026-12-13T09:45:48+00:00"
+    },
+    {
+      "version": "2.0.0-beta12v",
+      "title": "Drive HotLoader, Read-Only OBD Probe & Map Zoom",
+      "summary": "Bootloop-proof live Drive Mode hot-reloading, built-in read-only Service 22 OBD drive probe, and native Apple Maps pinch zoom.",
+      "items": [
+        "DriveHotLoader (/mnt/asec/cpul-drive-tune.conf + 3-layer crash circuit breaker)",
+        "Built-in read-only Service 22 OBD Drive Probe over VEEPEAK (4/4 ECUs live: MDPS, ADAS_DRV, FR_CMR, SCC)",
+        "Map 3D isotropic 512x512 aspect fix, Hub Maps tap-to-open (Apple Maps / Waze), and native CarPlay zoom auto-arming"
+      ],
+      "tag": "beta",
+      "gate": "33/33 PASS",
+      "md5": "289219e9c312584ea51a7836de0da4b0",
+      "download_url": "",
+      "created_at": "2026-12-13T21:44:43+00:00"
+    },
+    {
+      "version": "2.0.0-beta12w",
+      "title": "Independent carplay-ultra-lite Mod ID & Live MDPS Steering",
+      "summary": "Full zero-loss migration from legacy cp-climate to independent carplay-ultra-lite, plus live 0.1-deg MDPS steering trajectory in 3D Drive Mode.",
+      "items": [
+        "Clean mod ID migration cp-climate -> carplay-ultra-lite (auto-migrates all 78 settings & Star key)",
+        "Live 5 Hz interleaved MDPS 730/22F010 steering angle & torque wired into 3D Drive Mode",
+        "60 fps Map 3D rear-chase POV (eliminated CPU stall), centered lane alignment, and 950 ms Light Vibes hue glide"
+      ],
+      "tag": "beta",
+      "gate": "40/40 PASS",
+      "md5": "a916998b708e0ce4adc8b092c4309a95",
+      "download_url": "",
+      "created_at": "2026-12-13T21:44:44+00:00"
+    },
+    {
+      "version": "2.0.0-beta12x",
+      "title": "19-deg Chase Cam, 9-Bit Ambient LEDs & Arrow-Centered Zoom",
+      "summary": "Fixed steering screen sign & critically-damped smoothing, 19-deg follow-cam Map 3D, true 9-bit Hyundai dash LED colors, and Hub->Home flash fix.",
+      "items": [
+        "Fixed inverted MDPS steering sign + 160 ms 2-stage LPF smoothing with zero perspective jumps",
+        "19-deg Map 3D follow-cam with cropped label margins and compact top-left TBT pill",
+        "Fixed 9-bit (0..510) Hyundai front-dash ambient LED clipping to white + throttled arrow-centered zoom",
+        "Eliminated black flash returning from Hub to CarPlay Home"
+      ],
+      "tag": "beta",
+      "gate": "22/22 PASS",
+      "md5": "806bd33b079934748567b21ebd6db996",
+      "download_url": "",
+      "created_at": "2026-12-13T21:44:45+00:00"
+    },
+    {
+      "version": "2.0.0-beta12y",
+      "title": "Zero-Lag Maps/Music, Instant Post-Boot Hub & Reactive 3D Wheels",
+      "summary": "Eliminated 14s logcat lag spikes & 200ms softGlow stalls, added early SystemUI boot curtain straight after boot logo, speed-matched spinning/pivoting wheels + launch/regen dynamics across Ioniq 6/5/EV6, and 3-tier headlight beams.",
+      "items": [
+        "Zero-lag fix: removed AppLaunch unbounded logcat -d (13.9s stall), bounded all background logcat reads, eliminated 200ms softGlow main-thread stalls",
+        "HubMap fix: fixed NativeH264 boot-chmod race blocking hub_map_display, faster flat-gray wake (25 frames / 10s), non-clipping hint, plus first-install sprite auto-reload",
+        "Direct post-boot-logo handoff: early TYPE_EMERGENCY SystemUI curtain + early ConsentScreen dismissal + faster BootHubHost open (12s failsafe, camera always wins)",
+        "Reactive 3D Hub Car across Ioniq 6, Ioniq 5 & EV6: real-rim spinning wheels at true RPM, exact 3D front-wheel steering pivot, launch squat & regen dive with customizable colors & off toggles",
+        "Clear 3-tier headlights (Position vs Warm Low Beams vs Crisp High Beams) across all 96 views of Ioniq 6/5/EV6 + first-edge hazard blinker phase lock"
+      ],
+      "tag": "beta",
+      "gate": "39/39 PASS (21,038 spelling checks)",
+      "md5": "02667c5f3b39e46a2b239854d0a56437",
+      "download_url": "",
+      "created_at": "2026-12-13T21:53:38+00:00"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "sixty-fps-swipes",
+      "title": "Butter 60 FPS Swipes",
+      "description": "Eliminated GPU pipeline stalls for stock-smooth CarPlay home swipes and app transitions.",
+      "category": "performance",
+      "rarity": "epic",
+      "metric": "344/344 frames rendered (0 dropped, 0 GL 1282 errors)",
+      "version": "2.0.0-beta12k",
+      "unlocked_at": "2026-12-12T19:00:00+00:00"
+    },
+    {
+      "id": "sub-second-carplay",
+      "title": "Sub-Second CarPlay Launch",
+      "description": "Cut CarPlay startup from ~30 seconds down to under half a second on live hardware.",
+      "category": "performance",
+      "rarity": "legendary",
+      "metric": "390 ms first frame / 519 ms Home",
+      "version": "2.0.0-beta12k",
+      "unlocked_at": "2026-12-12T19:05:00+00:00"
+    },
+    {
+      "id": "obd-auto-connect",
+      "title": "Hands-Free OBD Auto-Connect",
+      "description": "Head unit automatically reconnects to paired Bluetooth/BLE OBD-II adapters on boot.",
+      "category": "hardware",
+      "rarity": "rare",
+      "metric": "Verified live on VEEPEAK OBD adapter",
+      "version": "2.0.0-beta12k",
+      "unlocked_at": "2026-12-12T19:10:00+00:00"
+    },
+    {
+      "id": "hmg-api-110-parity",
+      "title": "HMG-API 1.1.0 Parity",
+      "description": "Upgraded live Ioniq 6 head unit to HMG-API 1.1.0, adb 1.0.1, and wireless-carplay-aa 2.2.0.",
+      "category": "release",
+      "rarity": "rare",
+      "metric": "8/8 mods enabled after clean reboot",
+      "version": "HMG-API 1.1.0",
+      "unlocked_at": "2026-12-12T19:35:00+00:00"
+    },
+    {
+      "id": "zero-vpu-neon-map",
+      "title": "Zero-VPU ARMv7 NEON Live Map",
+      "description": "Built a bundled 574 KB ARMv7 NEON H.264 High-Profile software decoder (libcpulh264.so) so the 512x512 Hub Map widget never touches the Telechips VPU.",
+      "category": "rendering",
+      "rarity": "legendary",
+      "metric": "68/68 car libc/libm symbols verified, 0 missing, 0 VPU slots used",
+      "version": "2.0.0-beta12l",
+      "unlocked_at": "2026-12-12T19:45:00+00:00"
+    },
+    {
+      "id": "live-map-verified-on-car",
+      "title": "Zero-VPU Live Hub Map Running on Car",
+      "description": "Bundled ARMv7 NEON H.264 High-Profile software decoder (libcpulh264.so) decoded live Apple Maps on the Hyundai Ioniq 6 head unit with zero artifacts and zero Telechips VPU contention.",
+      "category": "rendering",
+      "rarity": "legendary",
+      "metric": "9.9 / 10.0 fps decoded, 0 dropped, 9.6% of 1 core, 0 VPU slots, 0 Home artifacts",
+      "version": "2.0.0-beta12l",
+      "unlocked_at": "2026-12-12T20:47:52+00:00"
+    },
+    {
+      "id": "carplay-ultra-independence-0x4301",
+      "title": "CarPlay Ultra Independence Live on Official EV Routing 0.5.2",
+      "description": "Ported CarPlayStartSession (0x4301) + SetNowPlayingInformation (0x5003) directly into cp-climate's libcpultheme.so and ran CarPlay Ultra live on the Ioniq 6 alongside official upstream egmp-carplay-ev-routing 0.5.2 and wireless-carplay-aa 2.2.0 with zero fork dependencies and zero hook conflicts!",
+      "category": "milestone",
+      "rarity": "legendary",
+      "metric": "0x4301 armed 197 B | answers sent 2 | CarPlayEV result=0 | 0 conflicts",
+      "version": "2.0.0-beta12m",
+      "unlocked_at": "2026-12-12T22:30:21+00:00"
+    },
+    {
+      "id": "direct-iap2-0x5003-music-seek",
+      "title": "True Instant iAP2 0x5003 Music Scrubbing — Live on Ioniq 6!",
+      "description": "Disassembled stock libiap2session.so, bypassed Hyundai's setElapsedTimeAvailable gate with a 14-byte raw 0x5003 SetNowPlayingInformation packet from libcpultheme.so, and proved instant jump-to-timestamp scrubbing live on wireless CarPlay (10 ms IPC, rc=1, zero fast-forward audio)!",
+      "category": "milestone",
+      "rarity": "legendary",
+      "metric": "90451 ms & 147771 ms -> OK rc=1 (10 ms IPC)",
+      "version": "2.0.0-beta12o",
+      "unlocked_at": "2026-12-13T02:08:13+00:00"
+    },
+    {
+      "id": "live-mdps-steering-cracked",
+      "title": "Live MDPS 0.1° Steering Cracked Over OBD",
+      "description": "Decoded exact Hyundai Ioniq 6 MDPS 730/22F010 steering wheel angle (s16LE x 0.1 deg) and steering torque live on-car at 5 Hz with zero lamp misses.",
+      "category": "hardware",
+      "rarity": "legendary",
+      "metric": "",
+      "version": "2.0.0-beta12w",
+      "unlocked_at": "2026-12-13T21:44:46+00:00"
+    },
+    {
+      "id": "reactive-3d-hub-car-dynamics",
+      "title": "Reactive 3D Wheels, Steering & EV Launch Dynamics",
+      "description": "Real-time RPM wheel spin, exact 3D front-wheel steering pivot from live 0.1-deg MDPS OBD data, and customizable launch squat & regen dive working automatically across Ioniq 6, Ioniq 5, and EV6.",
+      "category": "rendering",
+      "rarity": "epic",
+      "metric": "",
+      "version": "2.0.0-beta12y",
+      "unlocked_at": "2026-12-13T21:53:39+00:00"
+    },
+    {
+      "id": "instant-post-boot-hub",
+      "title": "Zero-Flash Post-Boot-Logo Hub Handoff",
+      "description": "Engineered an early SystemUI TYPE_EMERGENCY curtain and early ConsentScreen dismissal so CarPlay Ultra Lite appears directly after the Hyundai boot logo with zero stock UI flash and full camera failsafes.",
+      "category": "performance",
+      "rarity": "epic",
+      "metric": "",
+      "version": "2.0.0-beta12y",
+      "unlocked_at": "2026-12-13T21:53:41+00:00"
+    }
+  ]
+}

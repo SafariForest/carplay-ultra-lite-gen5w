@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CarPlay Ultra Lite — Live Progress &amp; Achievements</title>
+<style>
+  :root {
+    --bg: #070a12;
+    --bg-2: #0d1322;
+    --card: rgba(17, 24, 39, 0.68);
+    --card-hover: rgba(24, 34, 56, 0.82);
+    --border: rgba(255, 255, 255, 0.10);
+    --border-bright: rgba(125, 211, 252, 0.32);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --emerald: #34d399;
+    --gold: #fbbf24;
+    --purple: #c084fc;
+    --rose: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+                radial-gradient(900px 520px at 85% 0%, rgba(168, 85, 247, 0.14), transparent 55%),
+                linear-gradient(180deg, #070a12 0%, #0b101d 100%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+
+  .glass {
+    background: var(--card);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Header */
+  .hero {
+    padding: 28px 28px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-color: var(--border-bright);
+  }
+  .hero-left { max-width: 680px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.02em; }
+  .subtitle { margin: 0; color: var(--muted); font-size: 15px; }
+  .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .version-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px; font-weight: 700;
+    padding: 8px 16px; border-radius: 999px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    color: #fff;
+  }
+  .updated-text { font-size: 12px; color: var(--muted); }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    font-size: 12px; font-weight: 600;
+    padding: 7px 14px; border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text); cursor: pointer;
+    transition: all 140ms ease;
+  }
+  .btn:hover { background: rgba(255, 255, 255, 0.12); text-decoration: none; }
+
+  /* Stats grid */
+  .stats {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .stat { padding: 18px 20px; }
+  .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat-val { font-size: 28px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+  .stat-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Section headers */
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 34px 0 14px;
+  }
+  .sec-head h2 { margin: 0; font-size: 21px; letter-spacing: -0.01em; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted); cursor: pointer;
+    transition: all 140ms ease;
+  }
+  .chip.active, .chip:hover {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #fff;
+  }
+
+  /* Ongoing panel */
+  .ongoing { padding: 20px 22px; }
+  .ongoing-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .ongoing-title { font-weight: 700; font-size: 16px; }
+  .ongoing-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  .work-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 13px;
+  }
+  .status-badge {
+    flex-shrink: 0; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 999px; margin-top: 1px;
+  }
+  .st-done { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+  .st-ready { background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+  .st-active { background: rgba(251, 191, 36, 0.16); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.35); }
+
+  /* Achievements Grid */
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .ach-card {
+    padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 8px;
+    transition: transform 150ms ease, border-color 150ms ease;
+  }
+  .ach-card:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.22); }
+  .ach-card.r-legendary { border-color: rgba(251, 191, 36, 0.38); background: linear-gradient(155deg, rgba(251, 191, 36, 0.09), rgba(17, 24, 39, 0.72) 55%); }
+  .ach-card.r-epic { border-color: rgba(192, 132, 252, 0.34); background: linear-gradient(155deg, rgba(192, 132, 252, 0.08), rgba(17, 24, 39, 0.72) 55%); }
+  .ach-card.r-rare { border-color: rgba(56, 189, 248, 0.30); }
+  .ach-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; }
+  .rarity {
+    font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 2px 9px; border-radius: 999px;
+  }
+  .rarity-legendary { background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
+  .rarity-epic { background: rgba(192, 132, 252, 0.2); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.45); }
+  .rarity-rare { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.4); }
+  .ach-title { font-size: 15px; font-weight: 700; margin: 0; }
+  .ach-desc { font-size: 13px; color: var(--muted); margin: 0; }
+  .ach-metric {
+    margin-top: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px; color: var(--emerald);
+    background: rgba(52, 211, 153, 0.09);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    padding: 6px 10px; border-radius: 8px;
+  }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 14px; }
+  .upd-card { padding: 20px 22px; }
+  .upd-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .upd-ver {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; font-weight: 700; color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .upd-date { font-size: 12px; color: var(--muted); }
+  .upd-title { margin: 4px 0 6px; font-size: 17px; font-weight: 700; }
+  .upd-summary { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+  .upd-items { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #dbe5f3; }
+  .upd-foot {
+    margin-top: 12px; padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .gate-badge { color: var(--emerald); }
+
+  /* Vehicles */
+  .veh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .veh-card { padding: 16px 18px; }
+  .veh-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .veh-note { font-size: 12.5px; color: var(--muted); }
+
+  footer { margin-top: 44px; text-align: center; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass hero">
+    <div class="hero-left">
+      <div class="eyebrow"><span class="pulse-dot"></span> Live Development Tracker • Gen5W HMG-API</div>
+      <h1>CarPlay Ultra Lite</h1>
+      <p class="subtitle">Real-time build progress, unlocked engineering achievements, and release history for Hyundai &amp; Kia Gen5W head units — automatically synced with our build pipeline &amp; Discord feed.</p>
+    </div>
+    <div class="hero-right">
+      <div id="latestVer" class="version-pill">Loading...</div>
+      <div id="lastUpdated" class="updated-text">Fetching live status...</div>
+      <div class="btn-row">
+        <a class="btn" href="https://github.com/SafariForest/carplay-ultra-lite-gen5w" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn" href="https://github.com/SafariForest/carplay-ultra-lite-gen5w/releases" target="_blank" rel="noopener">Releases</a>
+        <button id="refreshBtn" class="btn" type="button">Refresh Now</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="glass stat">
+      <div class="stat-label">Builds This Session</div>
+      <div id="statBuilds" class="stat-val">—</div>
+      <div id="statSpan" class="stat-sub">beta12k → latest</div>
+    </div>
+    <div class="glass stat">
+      <div class="stat-label">Achievements Unlocked</div>
+      <div id="statAch" class="stat-val">—</div>
+      <div id="statLeg" class="stat-sub">Legendary milestones</div>
+    </div>
+    <div class="glass stat">
+      <div class="stat-label">Latest Verification Gate</div>
+      <div id="statGate" class="stat-val" style="font-size:20px;color:var(--emerald)">—</div>
+      <div class="stat-sub">Automated regression &amp; spelling checks</div>
+    </div>
+    <div class="glass stat">
+      <div class="stat-label">Supported Models</div>
+      <div class="stat-val">4</div>
+      <div class="stat-sub">Ioniq 6 • Ioniq 5 • Kia EV6 • Kia K5</div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>Active Focus &amp; Ongoing Work</h2>
+    <span id="ongoingPhase" class="updated-text"></span>
+  </div>
+  <section class="glass ongoing">
+    <div class="ongoing-top">
+      <div id="ongoingHeadline" class="ongoing-title">Loading current milestone...</div>
+      <span id="ongoingTip" class="updated-text"></span>
+    </div>
+    <div id="ongoingList" class="ongoing-list"></div>
+  </section>
+
+  <div class="sec-head">
+    <h2>Session Achievements Trophy Wall</h2>
+    <div class="filters" id="rarityFilters">
+      <button class="chip active" data-rarity="all">All</button>
+      <button class="chip" data-rarity="legendary">Legendary</button>
+      <button class="chip" data-rarity="epic">Epic</button>
+      <button class="chip" data-rarity="rare">Rare</button>
+    </div>
+  </div>
+  <section id="achGrid" class="ach-grid"></section>
+
+  <div class="sec-head">
+    <h2>Build Changelog Timeline</h2>
+    <div class="filters" id="verLimit">
+      <button class="chip active" data-limit="all">All Session Builds</button>
+      <button class="chip" data-limit="5">Latest 5</button>
+    </div>
+  </div>
+  <section id="timeline" class="timeline"></section>
+
+  <div class="sec-head">
+    <h2>Supported Gen5W Vehicles</h2>
+  </div>
+  <section class="veh-grid">
+    <div class="glass veh-card">
+      <div class="veh-name">Hyundai Ioniq 6</div>
+      <div class="veh-note">Primary live test vehicle (CEEV USA 260507). Full 3D car model, spinning/pivoting wheels, 3-tier headlights, live OBD MDPS steering &amp; lamps, Light Vibes sync, and Zero-VPU NEON live maps.</div>
+    </div>
+    <div class="glass veh-card">
+      <div class="veh-name">Hyundai Ioniq 5</div>
+      <div class="veh-note">Full 3D car pack supported with automatic tire-mask wheel spin, steering pivot, launch/regen dynamics, and 3-tier headlight differentiation across all 96 views.</div>
+    </div>
+    <div class="glass veh-card">
+      <div class="veh-name">Kia EV6</div>
+      <div class="veh-note">Full 3D car pack supported with automatic tire-mask wheel spin, steering pivot, launch/regen dynamics, and 3-tier headlight differentiation across all 96 views.</div>
+    </div>
+    <div class="glass veh-card">
+      <div class="veh-name">Kia K5</div>
+      <div class="veh-note">Dedicated non-EV K5 build variant automatically generated and signed alongside every standard release.</div>
+    </div>
+  </section>
+
+  <footer>
+    Auto-synced from CarPlay Ultra Lite build pipeline (`status.json`) • First-install tip: restart the head unit after ~5 minutes on initial install so all car sprites and airflow assets settle cleanly into cache.
+  </footer>
+</div>
+
+<script>
+(function () {
+  let stateData = null;
+  let rarityFilter = "all";
+  let limitMode = "all";
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    return d.toLocaleString(undefined, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+
+  function render() {
+    if (!stateData) return;
+    const updates = (stateData.updates || []).slice().reverse();
+    const achs = (stateData.achievements || []).slice().reverse();
+    const latest = updates[0];
+
+    document.getElementById("latestVer").textContent = latest ? latest.version : "2.0.0-beta";
+    document.getElementById("lastUpdated").textContent = "Last synced: " + fmtTime(stateData.generated_at || (latest && latest.created_at));
+    document.getElementById("statBuilds").textContent = updates.length;
+    if (updates.length > 0) {
+      document.getElementById("statSpan").textContent = updates[updates.length - 1].version + " → " + updates[0].version;
+    }
+    const legCount = achs.filter(a => (a.rarity || "").toLowerCase() === "legendary").length;
+    document.getElementById("statAch").textContent = achs.length;
+    document.getElementById("statLeg").textContent = legCount + " Legendary • " + achs.filter(a => (a.rarity || "").toLowerCase() === "epic").length + " Epic";
+    document.getElementById("statGate").textContent = (latest && latest.gate) ? latest.gate.split("(")[0].trim() : "PASS";
+
+    // Ongoing
+    const ong = stateData.ongoing || {};
+    document.getElementById("ongoingHeadline").textContent = ong.headline || "CarPlay Ultra Lite 2.0.0 Beta Track";
+    document.getElementById("ongoingPhase").textContent = ong.phase || "";
+    document.getElementById("ongoingTip").textContent = ong.note || "";
+    const oList = document.getElementById("ongoingList");
+    oList.innerHTML = (ong.items || []).map(it => {
+      const st = (it.status || "active").toLowerCase();
+      const cls = st === "done" ? "st-done" : st === "ready" ? "st-ready" : "st-active";
+      return `<div class="work-item"><span class="status-badge ${cls}">${esc(it.status || "active")}</span><div><strong>${esc(it.title)}</strong>${it.detail ? `<div style="color:var(--muted);margin-top:2px">${esc(it.detail)}</div>` : ""}</div></div>`;
+    }).join("");
+
+    // Achievements
+    const filteredAch = achs.filter(a => rarityFilter === "all" || (a.rarity || "").toLowerCase() === rarityFilter);
+    document.getElementById("achGrid").innerHTML = filteredAch.map(a => {
+      const r = (a.rarity || "rare").toLowerCase();
+      return `
+        <article class="glass ach-card r-${esc(r)}">
+          <div class="ach-meta">
+            <span class="rarity rarity-${esc(r)}">${esc(r)}</span>
+            <span style="color:var(--muted)">${esc(a.category || "milestone")} • ${esc(a.version || "")}</span>
+          </div>
+          <h3 class="ach-title">${esc(a.title)}</h3>
+          <p class="ach-desc">${esc(a.description)}</p>
+          ${a.metric ? `<div class="ach-metric">${esc(a.metric)}</div>` : ""}
+        </article>`;
+    }).join("");
+
+    // Timeline
+    const shownUpd = limitMode === "5" ? updates.slice(0, 5) : updates;
+    document.getElementById("timeline").innerHTML = shownUpd.map(u => `
+      <article class="glass upd-card">
+        <div class="upd-top">
+          <span class="upd-ver">${esc(u.version)}</span>
+          <span class="upd-date">${esc(fmtTime(u.created_at))}</span>
+        </div>
+        <h3 class="upd-title">${esc(u.title)}</h3>
+        ${u.summary ? `<p class="upd-summary">${esc(u.summary)}</p>` : ""}
+        ${(u.items && u.items.length) ? `<ul class="upd-items">${u.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        <div class="upd-foot">
+          ${u.gate ? `<span class="gate-badge">GATE: ${esc(u.gate)}</span>` : ""}
+          ${u.md5 ? `<span>MD5: ${esc(u.md5)}</span>` : ""}
+        </div>
+      </article>`).join("");
+  }
+
+  async function load() {
+    try {
+      const res = await fetch("./data/status.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      stateData = await res.json();
+      render();
+    } catch (e) {
+      document.getElementById("lastUpdated").textContent = "Failed to load status.json (" + e.message + ")";
+    }
+  }
+
+  document.querySelectorAll("#rarityFilters .chip").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#rarityFilters .chip").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      rarityFilter = b.dataset.rarity;
+      render();
+    });
+  });
+
+  document.querySelectorAll("#verLimit .chip").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#verLimit .chip").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      limitMode = b.dataset.limit;
+      render();
+    });
+  });
+
+  document.getElementById("refreshBtn").addEventListener("click", load);
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>
