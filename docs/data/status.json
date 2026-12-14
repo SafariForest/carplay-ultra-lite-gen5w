@@ -1,7 +1,7 @@
 {
   "project": "CarPlay Ultra Lite (Gen5W)",
   "repo": "https://github.com/SafariForest/carplay-ultra-lite-gen5w",
-  "generated_at": "2026-12-13T23:12:31.198966+00:00",
+  "generated_at": "2026-12-14T00:10:49.325763+00:00",
   "ongoing": {
     "phase": "2.0.0-beta12y Ready for Live Car Test",
     "headline": "Beta 12y Built, Signed & Verified (39/39 Suites PASS)",
@@ -302,6 +302,23 @@
       "md5": "6518a4dbce918febeb4f7b19fd5a593d",
       "download_url": "",
       "created_at": "2026-12-13T23:12:30+00:00"
+    },
+    {
+      "version": "2.0.0-beta13b",
+      "title": "Whole-Wheel 3D Steering, Exact Smooth Dash LED Sync & Active Sound Hub Tile",
+      "summary": "Fixes partial wheel rim cutout with full-tire 3D steering & rubber tread depth, fixes Hyundai 0x01 ambient preset washout with silky 700 ms dash-matched glide, adds selectable Active Sound Hub bar tile, and ships companion N-Active-Sound-Studio Ioniq 6 HMG-API mod.",
+      "items": [
+        "Whole-Wheel 3D Steering (ioniq6/ioniq5/ev6): full rubber tire + alloy rim pivot together with opaque wheel-arch backing, 3D rubber tread cylinder depth, zero frozen outer ring or fender bleed, and rolling-only inner-spoke spin (< 75 KB RAM).",
+        "Exact Ambient LED Color & Smooth Glide: strips Hyundai 0x01 preset flag byte (fixing #7ED715/#FEA811/#03C7C0 washout), raises Light Vibes hue glide to silky 700 ms matching the physical dash LED controller, and caps main-thread repaint steps while preserving pure-chroma beat brightness.",
+        "Selectable Active Sound Hub Bar Button: adds 'Active Sound' ('active_sound', 5-bar waveform icon) to Customize Bar / Edit Layout launching com.grandeur5w.activesound/.StudioActivity cleanly (VSPI iids unchanged, zero K5 forbidden words).",
+        "Companion Signed HMG-API Mod (n-active-sound-ioniq6-0.11.0-demo1.zip, MD5 39f2c724f125bd79faf08864f8ab8c70): auto-installs Studio-ioniq6-demo.apk cleanly past Gen5W's sys.boot_completed OEM whitelist, adds native 99x99 Gen5W launcher tile, and runs Auto Virtual 8-Speed DCT with CarPlay stream-14 coexistence.",
+        "Quiet Boot Curtain: silences repeated 300 ms early-boot PGS camera retry log spam."
+      ],
+      "tag": "beta",
+      "gate": "27,159+ host checks PASS (BarTest 1223, CpulSettingsTest 4511, CarDynamics 169, Ambient/Glow/Curtain, UsSpelling 21090), K5 0 forbidden words, Signing verify exit 0",
+      "md5": "ef43733e241691c093a93edd2d1665e9",
+      "download_url": "",
+      "created_at": "2026-12-14T00:10:48+00:00"
     }
   ],
   "achievements": [
