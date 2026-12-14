@@ -1,7 +1,7 @@
 {
   "project": "CarPlay Ultra Lite (Gen5W)",
   "repo": "https://github.com/SafariForest/carplay-ultra-lite-gen5w",
-  "generated_at": "2026-12-14T00:10:49.325763+00:00",
+  "generated_at": "2026-12-14T00:56:35.481245+00:00",
   "ongoing": {
     "phase": "2.0.0-beta12y Ready for Live Car Test",
     "headline": "Beta 12y Built, Signed & Verified (39/39 Suites PASS)",
@@ -319,6 +319,22 @@
       "md5": "ef43733e241691c093a93edd2d1665e9",
       "download_url": "",
       "created_at": "2026-12-14T00:10:48+00:00"
+    },
+    {
+      "version": "2.0.0-beta13c",
+      "title": "Fender-Proof 3D Wheels, Hub Maps Flat-Gray Root-Cause Fix & 600-Car English N Active Sound",
+      "summary": "Fixed packed extras.pak wheel glow-mask loading so zero fender paint moves, reverted safeArea + clamped iOS type-111 Hub Maps FPS to 15/30 with zoom-nudge priority, shortened Hub pill to N Sound, and upgraded companion n-active-sound-ioniq6 to 0.11.0-en1 (100% English, 39 brands / 600 cars, Back-to-Hub button, 128 ms anti-crackle buffer).",
+      "items": [
+        "Wheels: Fixed WheelRenderer.decodeBaseFrame() to read tire glow masks from packed extras.pak (Pak.read fallback), tightened silThr to 0.76 + unconditional body-paint guard + bounded 3D tread (zero fender pull or back-of-tire gap on Red & White Ioniq 6).",
+        "Hub Maps: Reverted native/hooks.c /info safeArea from 452x452 back to proven 179,81 153x302, clamped hub_map_fps strictly to iOS AirPlay 15/30 fps (auto-fixing persisted 20 fps), and fixed HubMapStream flatWakeCheck starvation + closed-hub KF burn.",
+        "Hub Bar: Shortened Active Sound pill to N Sound so all 6 Hub pills fit cleanly without ellipsis.",
+        "N Active Sound 0.11.0-en1: 100% US English UI (0 Hangul), prominent <- Hub back button (keeps audio running), 128 ms AudioTrack ring buffer + calmer priority polling to eliminate crackle, and full 39-brand / 600-car English catalog + studio-39x600 pack."
+      ],
+      "tag": "beta",
+      "gate": "27,390+ CPUL checks PASS · K5 0 forbidden words · Active Sound host checks PASS · Signing verify exit 0",
+      "md5": "f830b80f55daf84e16a6e859a7a38801 (K5: edae4e38d6380311e81b941e3cd542be · N Sound en1: 0c1ef72b7c601e9aa9256d1fc8c0f109)",
+      "download_url": "",
+      "created_at": "2026-12-14T00:56:34+00:00"
     }
   ],
   "achievements": [
