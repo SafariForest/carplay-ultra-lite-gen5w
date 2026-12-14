@@ -1,7 +1,7 @@
 {
   "project": "CarPlay Ultra Lite (Gen5W)",
   "repo": "https://github.com/SafariForest/carplay-ultra-lite-gen5w",
-  "generated_at": "2026-12-14T02:26:54.909314+00:00",
+  "generated_at": "2026-12-14T06:02:27.132703+00:00",
   "ongoing": {
     "phase": "2.0.0-beta12y Ready for Live Car Test",
     "headline": "Beta 12y Built, Signed & Verified (39/39 Suites PASS)",
@@ -463,6 +463,16 @@
       "metric": "",
       "version": "2.0.0-beta12y",
       "unlocked_at": "2026-12-13T21:53:41+00:00"
+    },
+    {
+      "id": "full-gen5w-ioniq6-emulation",
+      "title": "Full Hyundai Ioniq 6 Gen5W Android 4.4.2 Emulation Booted!",
+      "description": "Compiled Hyundai Mobis's official GPL Linux 3.18.24-tcc kernel from scratch (zero encryption keys!), paired it with our real car's decrypted system.img (2248 MiB), dtb.img, sest_backup.img, and live rootfs ramdisk, and booted the full 1920x720 Hyundai Ioniq 6 USA Gen5W Android 4.4.2 OS + 3D EV Home Launcher live inside gen5w-tcc803x-v1 QEMU with VPU/HEVC/JPU modules, micomd, SurfaceFlinger, and VNC :5902!",
+      "category": "hardware",
+      "rarity": "legendary",
+      "metric": "1920x720 live UI in 1.8s kernel boot (0 keys!)",
+      "version": "gen5w-emu",
+      "unlocked_at": "2026-12-14T06:02:26+00:00"
     }
   ]
 }
