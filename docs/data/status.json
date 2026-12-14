@@ -1,7 +1,7 @@
 {
   "project": "CarPlay Ultra Lite (Gen5W)",
   "repo": "https://github.com/SafariForest/carplay-ultra-lite-gen5w",
-  "generated_at": "2026-12-14T00:56:35.481245+00:00",
+  "generated_at": "2026-12-14T02:26:54.909314+00:00",
   "ongoing": {
     "phase": "2.0.0-beta12y Ready for Live Car Test",
     "headline": "Beta 12y Built, Signed & Verified (39/39 Suites PASS)",
@@ -335,6 +335,22 @@
       "md5": "f830b80f55daf84e16a6e859a7a38801 (K5: edae4e38d6380311e81b941e3cd542be · N Sound en1: 0c1ef72b7c601e9aa9256d1fc8c0f109)",
       "download_url": "",
       "created_at": "2026-12-14T00:56:34+00:00"
+    },
+    {
+      "version": "2.0.0-beta13d",
+      "title": "Widget Opacity, Auto Street-Level Route Zoom, 60fps CarPlay Background Fix & Wheel Deadband",
+      "summary": "Added dedicated Widget Opacity slider (0-100%, keeping live map crisp), automatic street-level zoom-in burst on new route start, time-based Hub Maps flat-gray wake nudge, disabled Hub Maps pinch-zoom for rock-solid 1.0x stability, fixed 60fps pass-through page-probe starvation causing black CarPlay Home background after exiting map apps, and added stationary wheel steering deadband.",
+      "items": [
+        "Widget Opacity: New dedicated Widget Opacity slider (0-100%) in Hub Settings -> Widgets + fixed global Glass Opacity propagation across Music, Maps, Climate, Charging & Waze cards and TBT overlays while keeping live map video 100% opaque.",
+        "Hub Maps Stability: Removed local pinch-to-zoom (locked to 1.0x), added automatic 2x native cpc-zoom:hub-in burst ~1.8s after a new route starts to leave overview zoom for street view, and switched flat-gray wake nudge to 6s time-based trigger.",
+        "CarPlay Background Fix: Fixed 60fps pass-through page-probe starvation (postAtFrontOfQueue for overdue probes) so exiting Maps/Waze snaps custom CarPlay Home background back in <1s instead of sitting black for 20+s.",
+        "3D Wheels: Added +-2.0 deg center deadband & 1.8 deg stationary hysteresis in CarDynamics so OBD steering noise causes zero wheel wobble while parked."
+      ],
+      "tag": "beta",
+      "gate": "29,000+ CPUL checks PASS (Beta13dWidgetOpacityTest 44/44, Beta13dPassThroughProbeTest 20/20, Beta12sMapWakeTest 65/65, Beta12yCarDynamicsTest 178/178) · K5 0 forbidden words · Signing verify exit 0",
+      "md5": "158a3750482932faa905b018fd6b836a (K5: 67184f8451244b2437a53ad91c729531)",
+      "download_url": "",
+      "created_at": "2026-12-14T02:26:54+00:00"
     }
   ],
   "achievements": [
