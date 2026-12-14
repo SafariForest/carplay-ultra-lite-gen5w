@@ -1,7 +1,7 @@
 {
   "project": "CarPlay Ultra Lite (Gen5W)",
   "repo": "https://github.com/SafariForest/carplay-ultra-lite-gen5w",
-  "generated_at": "2026-12-14T06:02:27.132703+00:00",
+  "generated_at": "2026-12-14T07:31:49.843331+00:00",
   "ongoing": {
     "phase": "2.0.0-beta12y Ready for Live Car Test",
     "headline": "Beta 12y Built, Signed & Verified (39/39 Suites PASS)",
@@ -351,6 +351,21 @@
       "md5": "158a3750482932faa905b018fd6b836a (K5: 67184f8451244b2437a53ad91c729531)",
       "download_url": "",
       "created_at": "2026-12-14T02:26:54+00:00"
+    },
+    {
+      "version": "2.0.0-beta13e",
+      "title": "Permanent Hub Maps TBT Fix, Zero Black Rails Flash & Volume Bar Restored",
+      "summary": "Fixes all three live UX issues spotted in beta13d with 27,000+ host checks passing.",
+      "items": [
+        "Hub Maps Permanent Fix: Removed legacySplit reversion so the Maps widget always keeps its full-height canvas with the translucent Liquid Glass TBT overlay; fixed 0-FPS Park socket starvation so flatWake and locked street-level 2x auto-zoom-in trigger reliably on both already-active and new routes.",
+        "Zero Post-Boot Black Rails Flash: BootHubHost now kicks ScreenShareHost.Gl.early() immediately on VIDEO_SEEN and briefly holds cover reveal until railsAheadLive is true so both rails are already filled with the Hub background.",
+        "Volume Bar Restored Above Widget: Shifted default unified widget stack to y=85 (putting the volume bar cleanly at y=19..71 aligned with the top status bar), anchored it for Maps-only stacks, and added a floating-pill fallback for saved high-Y layouts."
+      ],
+      "tag": "beta",
+      "gate": "27,000+ checks PASS (Beta13e 38/38 + full suite, Signed OK)",
+      "md5": "ae33bded8f34f4340fb3fcea90349e40",
+      "download_url": "",
+      "created_at": "2026-12-14T07:31:49+00:00"
     }
   ],
   "achievements": [
