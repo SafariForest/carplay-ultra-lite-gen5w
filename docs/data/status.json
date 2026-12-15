@@ -1,7 +1,7 @@
 {
   "project": "CarPlay Ultra Lite (Gen5W)",
   "repo": "https://github.com/SafariForest/carplay-ultra-lite-gen5w",
-  "generated_at": "2026-12-14T07:31:49.843331+00:00",
+  "generated_at": "2026-12-15T01:43:44.699562+00:00",
   "ongoing": {
     "phase": "2.0.0-beta12y Ready for Live Car Test",
     "headline": "Beta 12y Built, Signed & Verified (39/39 Suites PASS)",
@@ -366,6 +366,22 @@
       "md5": "ae33bded8f34f4340fb3fcea90349e40",
       "download_url": "",
       "created_at": "2026-12-14T07:31:49+00:00"
+    },
+    {
+      "version": "Universal CarPlay Ultra 1.1.0",
+      "title": "Universal CarPlay Ultra for Any Gen5W Vehicle (Wired & Wireless — NEMESIS & HMG-API)",
+      "summary": "Built, audited, and live-verified cohesive Universal CarPlay Ultra 1.1.0 packages for both NEMESIS (1.17.3+) and HMG-API (>=1.0.0) across wired and wireless Gen5W head units, eliminating every Ioniq 6-only lock and legacy remnant.",
+      "items": [
+        "Dynamic AIDL Listener Resolution: Replaced hardcoded Ioniq 6 (CEEV 260507) SHA-256 IDATCListener/IBCMListener locks with runtime reflection & safety validation, unlocking all Gen5W automotive.odex builds (15/15 binder calls resolved live).",
+        "Multi-Vehicle Seat, Wheel & Trim Auto-Detection: Reads front/rear seats from both BCMService and USMService (fixing EV6 and BCM-backed cars), supports USM and VR/BCM heated steering wheels, and probes hardware trim at startup so unequipped options never appear.",
+        "Cohesive Branding & Zero Remnants: Dynamic CarModel detection (Hyundai/Kia/Genesis models, brand fallback, or Vehicle — never Ioniq 6), clean Vehicle menu (zero LIVI/Musik/0.1.0/DAB strings), and generalized CarPlay HID strings in livepatch & recipes.",
+        "Wired & Wireless Firewall + Theme Fixes: Fixed NEMESIS fw.sh non-EPP self-kill bug, opened TCP 7130-7136 for wired USB (ncm+ IN/OUT) and wireless (wlan+/ap+ IPv4+IPv6), removed wireless-only dependency, and bundled wired+wireless iAP2 theme injection in HMG-API."
+      ],
+      "tag": "release",
+      "gate": "41/41 host unit tests + live Gen5W QEMU verification on BOTH HMG-API 1.1.0 and pure NEMESIS 1.17.3 (emulator restored byte-for-byte to 1.16.8 + HMG-API)",
+      "md5": "NEMESIS 3ca3434d / HMG-API a09fe711",
+      "download_url": "",
+      "created_at": "2026-12-15T01:43:43+00:00"
     }
   ],
   "achievements": [
